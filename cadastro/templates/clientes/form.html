@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if cliente %}Editar{% else %}Novo{% endif %} Cliente</title>
+</head>
+<body>
+
+<h1 style="text-align:center;">
+    {% if cliente %}Editar{% else %}Novo{% endif %} Cliente
+</h1>
+
+<form method="post" style="width:300px; margin: 0 auto;">
+    {% csrf_token %}
+
+    <label>Nome:</label><br>
+    <input type="text" name="nome" value="{{ cliente.nome }}" required><br><br>
+
+    <label>E-mail:</label><br>
+    <input type="email" name="email" value="{{ cliente.email }}"><br><br>
+
+    <label>Celular:</label><br>
+    <input type="text" name="celular" value="{{ cliente.celular }}"><br><br>
+
+    <button type="submit">
+        {% if cliente %}Salvar{% else %}Cadastrar{% endif %}
+    </button>
+</form>
+
+<p style="text-align:center; margin-top:10px;">
+    <a href="{% url 'lista_clientes' %}">Voltar para a lista</a>
+</p>
+
+</body>
+</html>

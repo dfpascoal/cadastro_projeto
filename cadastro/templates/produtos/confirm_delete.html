@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir Produto</title>
+</head>
+<body>
+
+<h1 style="text-align:center;">Excluir Produto</h1>
+
+<p style="text-align:center;">
+    Tem certeza que deseja excluir o produto <strong>{{ produto.nome }}</strong>?
+</p>
+
+<form method="post" style="text-align:center;">
+    {% csrf_token %}
+    <button type="submit">Sim, excluir</button>
+</form>
+
+<p style="text-align:center; margin-top:10px;">
+    <a href="{% url 'lista_produtos' %}">Cancelar</a>
+</p>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Produtos</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #eee;
+        }
+        a.botao {
+            padding: 4px 8px;
+            text-decoration: none;
+            border-radius: 3px;
+        }
+        .editar { background-color: #ffc107; }
+        .excluir { background-color: #dc3545; color: white; }
+        .novo { background-color: #28a745; color: white; }
+    </style>
+</head>
+<body>
+
+<h1 style="text-align:center;">Produtos</h1>
+
+<div style="text-align:center; margin-bottom: 10px;">
+    <a href="{% url 'lista_clientes' %}">Ir para Clientes</a> |
+    <a href="{% url 'cria_produto' %}" class="botao novo">+ Novo Produto</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Descrição</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for produto in produtos %}
+            <tr>
+                <td>{{ produto.nome }}</td>
+                <td>R$ {{ produto.preco }}</td>
+                <td>{{ produto.descricao }}</td>
+                <td>
+                    <a href="{% url 'edita_produto' produto.id %}" class="botao editar">Editar</a>
+                    <a href="{% url 'exclui_produto' produto.id %}" class="botao excluir">Excluir</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="4">Nenhum produto cadastrado.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>
