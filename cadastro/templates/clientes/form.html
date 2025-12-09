@@ -3,33 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <title>{% if cliente %}Editar{% else %}Novo{% endif %} Cliente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            margin-top: 10px;
+        }
+        
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+        
+        .back-link a:hover {
+            background-color: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .required {
+            color: #dc3545;
+        }
+        
+        /* Adiciona asterisco nos campos obrigatórios */
+        label[for*="nome"]::after {
+            content: " *";
+            color: #dc3545;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .form-header p {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
 
-<h1 style="text-align:center;">
-    {% if cliente %}Editar{% else %}Novo{% endif %} Cliente
-</h1>
+<div class="container">
+    <h1>{% if cliente %}Editar{% else %}Novo{% endif %} Cliente</h1>
+    
+    <div class="card">
+        <div class="form-header">
+            <h2>{% if cliente %}Editar Cliente{% else %}Novo Cliente{% endif %}</h2>
+            <p>{% if cliente %}Atualize os dados do cliente{% else %}Preencha os dados para cadastrar um novo cliente{% endif %}</p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
 
-<form method="post" style="width:300px; margin: 0 auto;">
-    {% csrf_token %}
+            <div class="form-group">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" value="{{ cliente.nome }}" required placeholder="Digite o nome completo">
+            </div>
 
-    <label>Nome:</label><br>
-    <input type="text" name="nome" value="{{ cliente.nome }}" required><br><br>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" value="{{ cliente.email }}" placeholder="exemplo@email.com">
+            </div>
 
-    <label>E-mail:</label><br>
-    <input type="email" name="email" value="{{ cliente.email }}"><br><br>
+            <div class="form-group">
+                <label for="celular">Celular</label>
+                <input type="text" id="celular" name="celular" value="{{ cliente.celular }}" placeholder="(00) 00000-0000">
+            </div>
 
-    <label>Celular:</label><br>
-    <input type="text" name="celular" value="{{ cliente.celular }}"><br><br>
-
-    <button type="submit">
-        {% if cliente %}Salvar{% else %}Cadastrar{% endif %}
-    </button>
-</form>
-
-<p style="text-align:center; margin-top:10px;">
-    <a href="{% url 'lista_clientes' %}">Voltar para a lista</a>
-</p>
+            <button type="submit">
+                {% if cliente %}Salvar Alterações{% else %}Cadastrar Cliente{% endif %}
+            </button>
+        </form>
+        
+        <div class="back-link">
+            <a href="{% url 'lista_clientes' %}">
+                ← Voltar para a lista de clientes
+            </a>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>

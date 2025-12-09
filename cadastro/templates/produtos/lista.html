@@ -4,65 +4,202 @@
     <meta charset="UTF-8">
     <title>Lista de Produtos</title>
     <style>
-        table {
-            border-collapse: collapse;
-            width: 80%;
-            margin: 20px auto;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        th, td {
-            border: 1px solid #999;
-            padding: 8px;
-            text-align: left;
+        
+        body {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
         }
-        th {
-            background-color: #eee;
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
         }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-buttons {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
         a.botao {
-            padding: 4px 8px;
+            padding: 12px 25px;
             text-decoration: none;
-            border-radius: 3px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 0 5px;
+            transition: all 0.3s ease;
         }
-        .editar { background-color: #ffc107; }
-        .excluir { background-color: #dc3545; color: white; }
-        .novo { background-color: #28a745; color: white; }
+        
+        .novo { 
+            background-color: #4CAF50; 
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .novo:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        a[href*="clientes"] {
+            background-color: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        a[href*="clientes"]:hover {
+            background-color: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .editar { 
+            background-color: #FFC107; 
+            color: black;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(255, 193, 7, 0.2);
+        }
+        
+        .editar:hover {
+            background-color: #e0a800;
+            transform: translateY(-1px);
+        }
+        
+        .excluir { 
+            background-color: #dc3545; 
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(220, 53, 69, 0.2);
+        }
+        
+        .excluir:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+        
+        .actions-cell {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .empty-row {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 40px !important;
+        }
+        
+        .empty-row td {
+            border-bottom: none;
+        }
+        
+        .preco {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        .descricao {
+            color: #666;
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body>
 
-<h1 style="text-align:center;">Produtos</h1>
+<div class="container">
+    <h1>Produtos</h1>
+    
+    <div class="card">
+        <div class="header-buttons">
+            <a href="{% url 'lista_clientes' %}">Ir para Clientes</a>
+            <a href="{% url 'cria_produto' %}" class="botao novo">+ Novo Produto</a>
+        </div>
 
-<div style="text-align:center; margin-bottom: 10px;">
-    <a href="{% url 'lista_clientes' %}">Ir para Clientes</a> |
-    <a href="{% url 'cria_produto' %}" class="botao novo">+ Novo Produto</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Preço</th>
+                    <th>Descrição</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produto in produtos %}
+                    <tr>
+                        <td>{{ produto.nome }}</td>
+                        <td class="preco">R$ {{ produto.preco }}</td>
+                        <td class="descricao">{{ produto.descricao }}</td>
+                        <td class="actions-cell">
+                            <a href="{% url 'edita_produto' produto.id %}" class="botao editar">Editar</a>
+                            <a href="{% url 'exclui_produto' produto.id %}" class="botao excluir">Excluir</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr class="empty-row">
+                        <td colspan="4">Nenhum produto cadastrado.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
-
-<table>
-    <thead>
-        <tr>
-            <th>Nome</th>
-            <th>Preço</th>
-            <th>Descrição</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for produto in produtos %}
-            <tr>
-                <td>{{ produto.nome }}</td>
-                <td>R$ {{ produto.preco }}</td>
-                <td>{{ produto.descricao }}</td>
-                <td>
-                    <a href="{% url 'edita_produto' produto.id %}" class="botao editar">Editar</a>
-                    <a href="{% url 'exclui_produto' produto.id %}" class="botao excluir">Excluir</a>
-                </td>
-            </tr>
-        {% empty %}
-            <tr>
-                <td colspan="4">Nenhum produto cadastrado.</td>
-            </tr>
-        {% endfor %}
-    </tbody>
-</table>
 
 </body>
 </html>
